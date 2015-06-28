@@ -2,7 +2,7 @@ The blog is about most advanced technologies we have that can be used to make ou
 
 # Articles
 
-*23 March 2015*
+*March 23, 2015*
 
 ### [Introduction to Model-View-Presenter on Android](https://github.com/konmik/konmik.github.io/wiki/Introduction-to-Model-View-Presenter-on-Android)
 
@@ -10,7 +10,9 @@ This article is a step-by-step introduction to MVP on Android, from a simplest p
 example to best practices. The article also introduces a new library
 that makes MVP on Android extremely simple.
 
-*01 February 2015*
+-------
+
+*February 01, 2015*
 
 ### [Snorkeling with Dagger 2](https://github.com/konmik/konmik.github.io/wiki/Snorkeling-with-Dagger-2)
 
