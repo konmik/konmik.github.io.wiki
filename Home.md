@@ -4,7 +4,7 @@ The blog is about most advanced technologies we have that can be used to make ou
 
 *23 March 2015*
 
-https://github.com/konmik/konmik.github.io/wiki/Introduction-to-Model-View-Presenter-on-Android
+### [Introduction to Model-View-Presenter on Android](https://github.com/konmik/konmik.github.io/wiki/Introduction-to-Model-View-Presenter-on-Android)
 
 This article is a step-by-step introduction to MVP on Android, from a simplest possible
 example to best practices. The article also introduces a new library
