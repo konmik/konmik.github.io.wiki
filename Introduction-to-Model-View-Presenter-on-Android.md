@@ -202,6 +202,9 @@ a significant application slowdown.
 
 ## With MVP [example 01](https://github.com/konmik/MVPExamples/tree/master/example01):
 
+Please, do not try this at home! :) This example is for demonstration purposes only.
+In the real life you're not going to use a static variable to hold your presenter.
+
 ``` java
 public class MainPresenter {
 
