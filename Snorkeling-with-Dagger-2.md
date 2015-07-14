@@ -627,6 +627,13 @@ Real injection pref: android.app.SharedPreferencesImpl@419630d8
 Hurray! Easy injections through a base class! Yeh, but what is their price?
 I said "reflection" so I need to prove that it will not degrade the performance.
 
+#### 14.07.2015 update:
+
+I finally came with a better solution for injection through inheritance:
+[ComponentReflectionDelegate](https://gist.github.com/konmik/6ac725fa7134402539c4)
+
+Use it with [APT](https://bitbucket.org/hvisser/android-apt) plugin to remove errors in IDE.
+
 ## Performance
 
 For performance benchmarks I've used Galaxy S - an android device of year 2010. I've also created 50-method Component class to make reflection run slower.
@@ -643,4 +650,3 @@ Typically we do not inject during scrolling - this is something we do during loa
 # Example code
 
 Example code is available at [GitHub/konmik/Dagger2Example](https://github.com/konmik/Dagger2Example)
-
