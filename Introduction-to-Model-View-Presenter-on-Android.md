@@ -451,7 +451,7 @@ Normally your views (i.e. fragments and custom views) are attached and detached 
 This could be a good idea to not destroy a presenter every time a view is detached. You can detach and attach
 views any time and presenters will outlive all this actions, continuing background work.
 
-There is a problem that is connected to view resycling: a fragment can not know if it is detached because of configuration change or
+There is a problem that is connected to view recycling: a fragment can not know if it is detached because of configuration change or
 because it is being popped off the stack.
 
 The default behavior of Nucleus views is: destroy a presenter during view's `onDetachedFromWindow()`/`onDestroy()` only
