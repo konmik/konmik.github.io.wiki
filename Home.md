@@ -2,7 +2,7 @@ The blog is about most advanced technologies we have that can be used to make ou
 
 # Articles
 
-*September, 19, 2015*
+*September 19, 2015*
 
 ### [How to have a 100% code coverage with tests and be sane](https://github.com/konmik/konmik.github.io/wiki/How-to-have-a-100%25-code-coverage-with-tests-and-be-sane)
 
