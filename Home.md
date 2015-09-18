@@ -2,6 +2,14 @@ The blog is about most advanced technologies we have that can be used to make ou
 
 # Articles
 
+*September, 19, 2015*
+
+### [How to have a 100% code coverage with tests and be sane](https://github.com/konmik/konmik.github.io/wiki/How-to-have-a-100%25-code-coverage-with-tests-and-be-sane)
+
+This article is about an experiment on unit testing that I made aiming to reach 100% unit test coverage that ended with some conclusions on coverage tools and unit testing in general.
+
+-------
+
 *March 23, 2015*
 
 ### [Introduction to Model-View-Presenter on Android](https://github.com/konmik/konmik.github.io/wiki/Introduction-to-Model-View-Presenter-on-Android)
