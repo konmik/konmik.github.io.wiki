@@ -102,6 +102,9 @@ Unreached code can also be a sign of ineffective test.
 
 ![](https://github.com/konmik/konmik.github.io/blob/master/images/100-coverage-not-covered-lines.png)
 
+Obviously, 100% test coverage does not guarantee the absence of bugs. But 99% test coverage
+*does* guarantee that 1% is either fragile or simply does not work. So, the 100% coverage value is a desirable target for any project by itself.
+
 ### Conclusion
 
 During the experiment on a small project I completely threw away 2 units because
@@ -110,9 +113,6 @@ There were also few methods that have been removed or optimized.
 
 I understood that having a 100% test code coverage is a reasonable goal by itself and
 it is also a good *tool* for keeping codebase clean.
-
-P.S. Obviously, 100% test coverage does not guarantee the absence of bugs. But 99% test coverage
-*does* guarantee that 1% is either fragile or simply does not work.
 
 P.P.S. If you're interested, the experiment project I was talking about is [ProxyPreferences](https://github.com/konmik/proxypref).
 It is not perfect and I'm not trying to teach how to code with this project. I'm too lazy
