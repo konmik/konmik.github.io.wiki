@@ -2,7 +2,7 @@
 
 ### Introduction
 
-After reading another 100500th article on unit testing I decided that I will create, just for an experiment,
+After reading yet another article on unit testing I decided that I will create, just for an experiment,
 a project with 100% test coverage and see how it looks and feels like.
 
 ![](https://github.com/konmik/konmik.github.io/blob/master/images/100-coverage.png)
