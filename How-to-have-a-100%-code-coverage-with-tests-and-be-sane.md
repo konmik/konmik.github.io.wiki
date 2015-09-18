@@ -88,7 +88,7 @@ How testing *features* can be more effective than testing methods? I finally cam
 If I will test *subsystem* features then each test will cover *several* **if** cases and the test coverage will be
 very effective. Given this *case map* we can even select specific features that will touch the maximum amount of code lines.
 
-Surprisingly, testing subsystem features also give a total freedom for refactoring inside the subsystem.
+Surprisingly, testing subsystem features also gives a total freedom for refactoring inside the subsystem.
 
 ### Benefits of having 100% test coverage
 
