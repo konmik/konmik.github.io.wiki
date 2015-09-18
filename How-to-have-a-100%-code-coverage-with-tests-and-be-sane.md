@@ -78,7 +78,6 @@ Yes, this is also a known idea. We can read it in some articles.
 But is this advice important? What people mean when they say "test features" ("test use cases")?
 Do they mean "test features of units"?
 "Feature" in an abstraction without context, it is completely useless.
-What is the practical meaning, where is the profit they're talking about?
 
 Let's be engineers, let's estimate. I'm taking my ruler again (running Excel in my mind, to be honest)...
 How testing *features* can be more effective than testing methods? I finally came to this schema:
