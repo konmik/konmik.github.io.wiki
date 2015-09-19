@@ -22,7 +22,7 @@ and it will be reached with less efforts than using the usual approach.
 ### Do not test methods
 
 Yep, this is a common knowledge but it is not precise and is not accented hard enough.
-People write this fact as an advice that is nice to follow but the fact is that you
+People write this fact as an advice that is nice to follow but the fact is that we
 will *never* come any close to a decent coverage within a reasonable amount of time
 by testing methods.
 
@@ -68,7 +68,7 @@ Formal unit tests:
 
 * Do not guarantee the correct code behavior because they do not test inter-unit communications.
 
-* Hinder refactoring. Once you wrote a test for a unit, the test will stick to the unit and you can't refactor the unit without refactoring the test.
+* Hinder refactoring. Once we wrote a test for a unit, the test will stick to the unit and we can't refactor the unit without refactoring the test. All unit dependencies also become written in test, so we can't even change implementation details without touching tests.
 
 So, there is a problem and there should be a solution.
 
