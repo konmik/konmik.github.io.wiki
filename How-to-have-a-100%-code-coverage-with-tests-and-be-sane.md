@@ -114,8 +114,8 @@ There were also few methods that have been removed or optimized.
 I understood that having a 100% test code coverage is a reasonable goal by itself and
 it is also a good *tool* for keeping codebase clean.
 
-One should not stop testing when the see a 100% test coverage. In example, `?:` operator, written in one
-line will be presented as "covered line", but in fact there are two cases that need to be tested.
+One should not stop testing when he see a 100% test coverage. In example, `?:` operator, written in one
+line will be presented as "covered line" by a coverage tool, but in fact there are two cases that need to be tested. A good goal is to test each subsystem *feature*. Feature test is a strict requirement to the subsystem written in code. This is also a known idea, but rethinking old ideas is as important as learning new.
 
 P.S. If you're interested, the experiment project I was talking about is [ProxyPreferences](https://github.com/konmik/proxypref).
 It is not perfect and I'm not trying to teach how to code with this project. I'm too lazy
