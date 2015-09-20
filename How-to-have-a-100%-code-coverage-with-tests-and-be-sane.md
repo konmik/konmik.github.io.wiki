@@ -62,6 +62,8 @@ get what "decomposition" word mean so let's let him alone, but the second guy wi
 as he could because most of his code consist of inter-unit connections and he will need to
 setup a testing environment for each line, which is not effective.
 
+Another thing that is sick is unit's internal dependencies. If, for example, unit `A` depends on unit `B` and unit `B` is not used in any other place of the application, then there is no reason to write `new A(new B())`. Especially if `B` internally depends on `C`, so we in fact must instantiate `A` by writing `new A(new B(new C(), new D()), new E())` to keep `A` testable. Imagine instantiation of some root class that depends on the entire application's object graph. Yes we have dependency injection pattern, we have static method constructors, but this is just another complication to handle with our weak unit testing strategy.
+
 Formal unit tests:
 
 * Are ineffective by coverage / time ratio.
@@ -69,6 +71,8 @@ Formal unit tests:
 * Do not guarantee the correct code behavior because they do not test inter-unit communications.
 
 * Hinder refactoring. Once we wrote a test for a unit, the test will stick to the unit and we can't refactor the unit without refactoring the test. All unit dependencies also become written in test, so we can't even change implementation details without touching tests.
+
+* Overcomplicated when it comes to dealing with dependency graph.
 
 So, there is a problem and there should be a solution.
 
@@ -84,8 +88,7 @@ How testing *features* can be more effective than testing methods? I finally cam
 
 ![](https://github.com/konmik/konmik.github.io/blob/master/images/100-coverage-feature-test.png)
 
-If I will test *subsystem* features then each test will cover *several* **if** cases and the test coverage will be
-very effective. Given this *case map* we can even select specific features that will touch the maximum amount of code lines.
+If we will test *subsystem* features then each test will cover *several* **if** cases and the test coverage will be very effective. Given this *case map* we can even select specific features that will touch the maximum amount of code lines. The amount of test environments that need to be created for such testing type is minimal.
 
 Surprisingly, testing subsystem features also gives a total freedom for refactoring inside the subsystem.
 
