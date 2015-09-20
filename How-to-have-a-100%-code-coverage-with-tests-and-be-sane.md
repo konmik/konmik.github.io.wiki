@@ -54,7 +54,7 @@ a guarantee that they will work *together*.
 
 There is also "unit granularity". Someone will create a 10000 line unit with tons of interconnected
 variables and **if** statements and he will try to test it (god save him). Someone other will create a
-lots of one-line methods that operate on immutable data almost without **if** statements
+lots of three-line methods that operate on immutable data almost without **if** statements
 and each unit will have 1-5 methods.
 
 Should that two different guys use the same approach for testing? The first guy is obviously didn't
