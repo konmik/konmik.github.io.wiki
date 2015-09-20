@@ -62,7 +62,7 @@ get what "decomposition" word mean so let's let him alone, but the second guy wi
 as he could because most of his code consist of inter-unit connections and he will need to
 setup a testing environment for each line, which is not effective.
 
-Another thing that is sick is unit's internal dependencies. If, for example, unit `A` depends on unit `B` and unit `B` is not used in any other place of the application, then there is no reason to write `new A(new B())`. Especially if `B` internally depends on `C`, so we in fact must instantiate `A` by writing `new A(new B(new C(), new D()), new E())` to keep `A` testable. Imagine instantiation of some root class that depends on the entire application's object graph. Yes we have dependency injection pattern, we have static method constructors, but this is just another complication to handle with our weak unit testing strategy.
+Another thing that is sick is unit's internal dependencies. If, for example, unit `A` depends on unit `B` and unit `B` is not used in any other place of the application, then there is no reason to write `new A(new B())`. Especially if `B` internally depends on `C`, so we in fact must instantiate `A` by writing `new A(new B(new C(), new D()), new E())` to keep `A` testable. Imagine instantiation of some root class that depends on the entire application's object graph. Yes we have dependency injection pattern, we have static method constructors, but this is just another complication to handle our weak unit testing strategy.
 
 Formal unit tests:
 
