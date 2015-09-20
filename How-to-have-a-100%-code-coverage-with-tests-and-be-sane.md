@@ -102,7 +102,7 @@ Unreached code can also be a sign of ineffective test.
 
 ![](https://github.com/konmik/konmik.github.io/blob/master/images/100-coverage-not-covered-lines.png)
 
-*(Oops! Someone forgot to test the null edge case!)*
+*(Oops! A copy-pasted algorithm is too broad for the implementation! I never have `null` there!)*
 
 100% test coverage may not guarantee the absence of bugs. But 99% test coverage
 *does* guarantee that 1% is either fragile or simply does not work. So, the 100% coverage value is a desirable target for any project by itself.
