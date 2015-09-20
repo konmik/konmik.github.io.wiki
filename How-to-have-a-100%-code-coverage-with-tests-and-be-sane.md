@@ -72,7 +72,7 @@ Formal unit tests:
 
 * Hinder refactoring. Once we wrote a test for a unit, the test will stick to the unit and we can't refactor the unit without refactoring the test. All unit dependencies also become written in test, so we can't even change implementation details without touching tests.
 
-* Overcomplicated when it comes to dealing with dependency graph.
+* Overcomplicated when it comes to dealing with unit dependencies.
 
 So, there is a problem and there should be a solution.
 
