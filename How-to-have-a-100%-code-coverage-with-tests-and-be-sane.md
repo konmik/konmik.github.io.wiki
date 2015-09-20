@@ -44,7 +44,7 @@ So probably we need to test *units*? We write *unit tests* after all, so this sh
 
 How about a little estimation? Let's count all logical cases within the entire unit.
 5 methods in the unit, each has 2 **if** statement, 5 methods * 3 cases = we need 15 test environments.
-Did you notice a difference? Why the hell there should be a difference at all?
+Did you notice a difference? Why the hell there should be a difference at all? We can, *potentially* test less environment if our **if**s are repetitive, but this is a rare case that should normally be eliminated by Strategy pattern.
 
 ### Unit tests are sick
 
