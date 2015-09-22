@@ -58,7 +58,7 @@ variables and **if** statements and he will try to test it (god save him). Someo
 lots of three-line methods that operate on immutable data almost without **if** statements
 and each unit will have 1-5 methods.
 
-Should that two different guys use the same approach for testing? The first guy is obviously didn't
+Should that two different guys use the same approach for testing? The first guy didn't
 get what "decomposition" word mean so let's let him alone, but the second guy will not benefit from unit testing
 as he could because most of his code consist of inter-unit connections and he will need to
 setup a testing environment for each line, which is not effective.
