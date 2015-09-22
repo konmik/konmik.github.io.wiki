@@ -71,7 +71,7 @@ Formal unit tests:
 
 * Do not guarantee a correct code behavior because they do not test inter-unit communications.
 
-* Hinder refactoring. Once we wrote a test for a unit, the test will stick to the unit and we can't refactor the unit without refactoring the test. All unit dependencies also become written in test, so we can't even change implementation details without touching tests.
+* Hinder refactoring. Once we wrote a test for a unit, the test will stick to the unit and we can't refactor the unit without refactoring the test. All unit dependencies also become written in the test, so we can't even change implementation details without touching tests.
 
 * Overcomplicated when it comes to dealing with unit dependencies.
 
