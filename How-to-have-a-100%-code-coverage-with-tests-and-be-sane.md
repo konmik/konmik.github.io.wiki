@@ -32,8 +32,9 @@ within a reasonable amount of time. What good engineers do? They measure and *es
 Let's estimate how much code we need to test a unit with 5 methods, each of them will have
 2 **if** statements. Two **if** statements will normally give 3 possible cases.
 
-Every time we have an **if** statement we need to supply a different test environment for
-the unit to make the code execute through the logical branch.
+Every time we have an **if** statement we need to supply a different test environment 
+(a combination of unit dependencies and commands issued to the unit)
+to make the code execute through the logical branch.
 How many environments we need to test the unit? 5 * 3 = we will need to setup 15 environments
 just for one freaking unit with 5 methods! Such a waste of time! No, this is a definitely bad idea.
 
