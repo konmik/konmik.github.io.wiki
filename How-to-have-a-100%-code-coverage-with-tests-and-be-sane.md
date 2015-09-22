@@ -91,7 +91,7 @@ How testing *features* can be more effective than testing methods? I finally cam
 
 If we will test *subsystem* features then each test will cover *several* **if** cases and the test coverage will be very effective. Given this *case map* we can even select specific features that will touch the maximum amount of code lines. The amount of test environments that need to be created for such testing type is minimal.
 
-When I say "subsystem" I mean a *group of units* that serve one purpose and can be taken as a separate part of an application. In example, a data access layer is one of such subsystems. While it should be tested without actual writes to a database it can, *internally* consist of tens of units. Assumption here is if a subsystem satisfies given requirements this mean that subsystem's internal structure satisfies that requirements as well.
+When I say "subsystem" I mean a *group of units* that serve one purpose and can be taken as a separate part of an application. In example, a data access layer is one of such subsystems. While it should be tested without actual writes to a database it can, *internally* consist of tens of units. Assumption here is that if a subsystem satisfies given requirements this mean that subsystem's internal structure satisfies that requirements as well.
 
 Surprisingly, testing subsystem features also gives a total freedom for refactoring inside the subsystem.
 
