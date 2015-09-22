@@ -121,7 +121,9 @@ I understood that having a 100% test code coverage is a reasonable goal by itsel
 it is also a good *tool* for keeping codebase clean.
 
 One should not stop testing when he sees a 100% test coverage. In example, `?:` operator, written in one
-line will be presented as "covered line" by a coverage tool, but in fact there are two cases that need to be tested. A good goal is to test each subsystem *feature* and (when it is required) edge cases. Feature test is a strict requirement to the subsystem. This is also a known idea, but rethinking old ideas is as important as learning new.
+line will be presented as "covered line" by a coverage tool, but in fact there are two cases that need to be tested.
+
+A good goal is to test each subsystem *feature* and (when it is required) edge cases. Feature test is a strict requirement to the subsystem. This is also a known idea, but rethinking old ideas is as important as learning new. Testing features rather than units gives more profit and requires less efforts. Such tests are also easier to support.
 
 P.S. If you're interested, the experiment project I was talking about is [ProxyPreferences](https://github.com/konmik/proxypref).
 It is not perfect and I'm not trying to teach how to code with this project. I'm too lazy
