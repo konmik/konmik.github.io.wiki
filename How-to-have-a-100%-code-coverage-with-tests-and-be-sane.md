@@ -99,7 +99,7 @@ Coverage tools show lines of code that are not touched by tests. That exactly li
 not tested, not needed *or* not touched because of some mistake that should be fixed. So
 this is an additional tool that finds bugs and helps to optimize codebase!
 
-Unreached code can also be a sign of ineffective test.
+Unreached code can also be a sign of an ineffective test.
 
 ![](https://github.com/konmik/konmik.github.io/blob/master/images/100-coverage-run-coverage-tool.png)
 
@@ -119,7 +119,7 @@ There were also few methods that have been removed or optimized.
 I understood that having a 100% test code coverage is a reasonable goal by itself and
 it is also a good *tool* for keeping codebase clean.
 
-One should not stop testing when he see a 100% test coverage. In example, `?:` operator, written in one
+One should not stop testing when he sees a 100% test coverage. In example, `?:` operator, written in one
 line will be presented as "covered line" by a coverage tool, but in fact there are two cases that need to be tested. A good goal is to test each subsystem *feature* and (when it is required) edge cases. Feature test is a strict requirement to the subsystem. This is also a known idea, but rethinking old ideas is as important as learning new.
 
 P.S. If you're interested, the experiment project I was talking about is [ProxyPreferences](https://github.com/konmik/proxypref).
