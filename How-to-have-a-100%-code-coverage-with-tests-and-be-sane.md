@@ -128,5 +128,5 @@ line will be presented as "covered line" by a coverage tool, but in fact there a
 A good goal is to test each subsystem *feature* and (when it is required) edge cases. Feature test is a strict requirement to the subsystem. This is also a known idea, but rethinking old ideas is as important as learning new. Testing features rather than units gives more profit and requires less efforts. Such tests are also easier to support.
 
 P.S. If you're interested, the experiment project I was talking about is [ProxyPreferences](https://github.com/konmik/proxypref).
-It is not perfect and I'm not trying to teach how to code with this project. I'm too lazy
-to clean up all the tests, so there are probably more tests than is actually needed.
+It is not perfect when it comes to tests yet. I'm too lazy
+to clean up all of them, so there are probably more tests than is actually needed.
