@@ -111,9 +111,9 @@ There is also a considetation about cross-checking. I think that tests should be
 
 The duplication test can't prove that the code satisfies the task requirement. 
 Functional test is better but it does not guarantee the task requirement satisfaction as well.
-Cross-check can give the guarantee.
+The cross-check can give the guarantee.
 
-The stronget argument about writing classical unit tests I met was that they can go through all **if** cases while an integration test can't. I agree. But there is a medium variant that *can* go through all cases providing better guarantees the same time.
+The stronget argument about writing classical unit tests I met was that they can go through all **if** cases while doing so with an integration test is too time-consuming. I agree. But there is a medium variant that *can* go through all cases providing better guarantees the same time.
 
 It looks to me that feature tests are closer to cross-checks, they provide real guarantees to a user. And if their coverage is 100% then they are clearly winning the game.
 
