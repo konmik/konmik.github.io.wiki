@@ -97,12 +97,16 @@ When I say "subsystem" I mean a *group of units* that serve one purpose and can 
 
 Assumption here is that if a subsystem satisfies given requirements this mean that subsystem's internal structure satisfies that requirements as well. If a test is a requirement then why require a specific line-by-line solution?
 
-There is also a considetation about cross-checking. I think that tests should be cross-checks, not duplication-checks. Yes, I duplicated some code in a test. Does this guarantee something? No.
-* Code: "Trowing a ball."
-* Dumplication test: "Was the ball thrown?"
-* Cross-check test: "Hey Joe, I don't beleive my own code, so could you please go and look if there is a ball *in the basket*?"
-
 Surprisingly, testing subsystem features also gives a total freedom for refactoring inside the subsystem.
+
+### Cross-check
+
+There is also a considetation about cross-checking. I think that tests should be cross-checks, not duplication-checks. Yes, I duplicated some code in a test. Does this guarantee something? No.
+
+* A task: "Get the ball into the basket."
+* Code: "Trowing a ball."
+* Dumplication test: "Was a ball thrown?"
+* Cross-check test: "Is there a ball *in the basket*?"
 
 ### Benefits of having 100% test coverage
 
