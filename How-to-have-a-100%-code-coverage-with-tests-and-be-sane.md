@@ -111,6 +111,8 @@ There is also a considetation about cross-checking. I think that tests should be
 The cross check actually proves that throwing a ball satisfies the task requirement. 
 The duplication test can't prove this.
 
+It looks to me that feature tests are closer to cross-checks.
+
 ### Benefits of having 100% test coverage
 
 If a codebase is built with 100% test coverage in mind then it leads to an interesting effect.
