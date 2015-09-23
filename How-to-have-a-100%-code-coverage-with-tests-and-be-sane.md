@@ -110,7 +110,7 @@ There is also a considetation about cross-checking. I think that tests should be
 * Cross-check test: "Hey Joe, I don't believe my own eyes (my own code), could you please go and check if there is a ball *in the basket*?"
 
 The duplication test can't prove that the code satisfies the task requirement. 
-Functional test is better but it does not guarantee the task requirement satisfaction as well.
+The functional test is better but it does not guarantee the task requirement satisfaction as well.
 The cross-check can give the guarantee.
 
 The stronget argument about writing classical unit tests I met was that they can go through all **if** cases while doing so with an integration test is too time-consuming. I agree. But there is a medium variant that *can* go through all cases providing better guarantees the same time.
