@@ -75,7 +75,7 @@ Formal unit tests:
 
 * Overcomplicated when it comes to dealing with unit dependencies.
 
-* A line-by-line reproduction of code in tests does not test anything.
+* A line-by-line reproduction of code in tests does not test anything. Do method-by-method tests test something? Do unit-by-unit tests test? What we're testing at all?
 
 So, there is a problem and there should be a solution.
 
