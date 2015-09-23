@@ -86,7 +86,7 @@ But is this advice important? What people mean when they say "test features" ("t
 Do they mean "test features of units"?
 "Feature" in an abstraction without context, it is completely useless.
 
-Let's be engineers, let's estimate. I'm taking my ruler again (running Excel in my mind, to be honest)...
+Let's be engineers, let's estimate. I'm taking my ruler again...
 How testing *features* can be more effective than testing methods? I finally came to this schema:
 
 ![](https://github.com/konmik/konmik.github.io/blob/master/images/100-coverage-feature-test.png)
