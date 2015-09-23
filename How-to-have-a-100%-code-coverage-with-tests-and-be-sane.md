@@ -1,5 +1,10 @@
 *Date: 19 September 2015*
 
+###### Disclaimer
+
+I'm talking about branch coverage here. For *some* cases branch coverage is not enough.
+In such cases, please use usual unit tests.
+
 ### Introduction
 
 After reading yet another article on unit testing I decided that I will create, just for an experiment,
