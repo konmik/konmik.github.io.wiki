@@ -75,6 +75,8 @@ Formal unit tests:
 
 * Overcomplicated when it comes to dealing with unit dependencies.
 
+* A line-by-line reproduction of code in tests does not test anything.
+
 So, there is a problem and there should be a solution.
 
 ### Do test features
