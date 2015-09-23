@@ -105,7 +105,7 @@ There is also a considetation about cross-checking. I think that tests should be
 
 * A task: "Get a ball into the basket."
 * Code: "Trowing a ball."
-* Duplication test: "Was a ball thrown?"
+* Duplication test: "Is the code throwing a ball?"
 * Cross-check test: "Hey Joe, I don't believe my own eyes (my own code), could you please go and check if there is a ball *in the basket*?"
 
 The cross check actually proves that throwing a ball satisfies the task requirement. 
