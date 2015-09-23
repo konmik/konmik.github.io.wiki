@@ -103,10 +103,13 @@ Surprisingly, testing subsystem features also gives a total freedom for refactor
 
 There is also a considetation about cross-checking. I think that tests should be cross-checks, not duplication-checks. Yes, I duplicated some code in a test. Does this guarantee something? No.
 
-* A task: "Get the ball into the basket."
+* A task: "Get a ball into the basket."
 * Code: "Trowing a ball."
-* Dumplication test: "Was a ball thrown?"
+* Duplication test: "Was a ball thrown?"
 * Cross-check test: "Is there a ball *in the basket*?"
+
+The cross check actually proves that throwing a ball satisfies the task requirement. 
+The duplication test can't prove this.
 
 ### Benefits of having 100% test coverage
 
