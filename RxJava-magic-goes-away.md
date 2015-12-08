@@ -459,8 +459,10 @@ Subscriber<Integer> subscriber = new Subscriber<Integer>() {
     @Override
     public void onNext(Integer integer) {
         received.add(integer);
-        if (integer < 5000) // We can use large backpressure numbers now because
-            // each scheduled action starts from the scheduler thread root.
+
+        // We can use large backpressure numbers now because
+        // each scheduled action's stack starts from the scheduler's thread root.
+        if (integer < 5000)
             request(1);
         else
             unsubscribe(); // We need to unsubscribe to exit background thread loop later.
