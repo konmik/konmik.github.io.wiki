@@ -46,15 +46,16 @@ Observable<Integer> observable = Observable.create(new Observable.OnSubscribe<In
     }
 });
 
-// Nothing happens at this point! Observable does not emit values by itself, we need to subscribe first.
+// Nothing happens at this point! Observable does not emit values by itself,
+// we need to subscribe first.
 assertFalse(emitted.get());
 
 AtomicInteger received = new AtomicInteger();
 
 // First, Observable.unsafeSubscribe is a simplified version of Observable.subscribe,
 // so we will use it instead.
-// Second, Observable.subscribe(Action1) is just a shortcut for Observable.subscribe(Subscriber),
-// here we will use Subscriber directly.
+// Second, Observable.subscribe(Action1) is just a shortcut for
+// Observable.subscribe(Subscriber), here we will use Subscriber directly.
 
 observable
     .unsafeSubscribe(new Subscriber<Integer>() {
@@ -63,7 +64,8 @@ observable
 
         @Override
         public void onError(Throwable e) {
-            throw new RuntimeException(e); // We will rethrow the exception to not ignore asserts.
+            // We will rethrow the exception to not ignore asserts.
+            throw new RuntimeException(e);
         }
 
         @Override
@@ -123,11 +125,11 @@ catch (Throwable e) {
 
 // onNext still works!
 assertEquals(1, received.get());
-
-// A little resume: OnSubscribe function sends data directly to a given Subscriber by
-// calling it's methods.
-// Note: Observable was not used in this test at all.
 ```
+A little resume: `OnSubscribe` function sends data directly to a given `Subscriber` by
+calling it's methods.
+
+Note: `Observable` was not used in this test at all.
 
 ### What `Subscription` is
 
@@ -160,9 +162,12 @@ Observable<Integer> observable = Observable.create(new Observable.OnSubscribe<In
     @Override
     public void call(Subscriber<? super Integer> targetSubscriber) {
 
-        assertEquals(subscriber, targetSubscriber); // subscriber and targetSubscriber are the same object.
-        assertFalse(subscriber.isUnsubscribed()); // subscriber is subscribed, this is OK.
-                                                  // All subscriptions are created in the subscribed state.
+        // subscriber and targetSubscriber are the same object.
+        assertEquals(subscriber, targetSubscriber); 
+
+        // subscriber is subscribed, this is OK.
+        // All subscriptions are created in the subscribed state.
+        assertFalse(subscriber.isUnsubscribed());
 
         targetSubscriber.onNext(1);
         targetSubscriber.onCompleted();
@@ -369,9 +374,11 @@ Subscriber<Integer> subscriber = new Subscriber<Integer>() { // #1
     @Override
     public void onStart() {
         super.onStart();
-        request(1); // Start from requesting one value.
-                    // request() is Subscriber's method that just calls Producer`s request().
-                    // (more about Producer a few lines below)
+        // Start from requesting one value.
+        request(1); 
+
+        // request() is Subscriber's method that just calls Producer`s request().
+        // (more about Producer a few lines below)
     }
 
     @Override
