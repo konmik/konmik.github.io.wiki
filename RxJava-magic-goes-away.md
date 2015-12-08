@@ -1,4 +1,4 @@
-There is a too big amount of magic inside of RxJava.
+There is a big amount of magic inside of RxJava.
 
 Docs and tutorials are either too shallow or too complicated.
 
