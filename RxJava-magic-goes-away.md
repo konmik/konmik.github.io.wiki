@@ -31,7 +31,7 @@ assertEquals(1, received.get());
 
 ### Implementing own `Observable` and `Subscriber`
 
-We will now implement our own `just(1)` Observable and take a brief look at Observable.subscribe.
+We will now implement our own `just(1)` `Observable` and take a brief look at `Observable.subscribe`.
 
 ``` java
 AtomicBoolean emitted = new AtomicBoolean();
@@ -266,7 +266,7 @@ assertArrayEquals(new Integer[]{1, 2}, received.toArray());
 
 ### Asynchronous subscription
 
-Here we will see how `ObservablesubscribeOn` works.
+Here we will see how `Observable.subscribeOn` works.
 
 ``` java
 AtomicReference<String> onSubscribeThreadName = new AtomicReference<>();
@@ -356,7 +356,7 @@ assertEquals("main", subscriberThreadName.get());
 
 ### Backpressure
 
-Backpressure is the ability of Observable to *not* emit more values than it is requested by Subscriber.
+Backpressure is the ability of `Observable` to *not* emit more values than it is requested by `Subscriber`.
 
 Let's see how it works.
 
@@ -409,7 +409,7 @@ assertArrayEquals(new Integer[]{1, 2, 3, 4, 5}, received.toArray());
 ```
 
 A careful reader could notice that `Subscriber` and `OnSubscribe` are calling each other recursively.
-What will happen if we will change (integer < 5) to (integer < 3000)?
+What will happen if we will change `(integer < 5)` to `(integer < 3000)`?
 
 A-ha!
 
@@ -427,7 +427,7 @@ In the real life we're not going to use backpressure in a single thread chain, s
 
 ### Asynchronous backpressure
 
-Sending requests and values through different threads. Amazing!
+Sending requests and values, back and forth, through different threads. Amazing!
 
 ``` java
 List<Integer> received = Collections.synchronizedList(new ArrayList<>());
