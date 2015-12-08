@@ -2,6 +2,14 @@ The blog is about most advanced technologies we have that can be used to make ou
 
 # Articles
 
+*December 08, 2015*
+
+### [RxJava magic goes away](https://github.com/konmik/konmik.github.io/wiki/RxJava-magic-goes-away)
+
+There is a too big amount of magic inside of RxJava.
+Docs and tutorials are either too shallow or too complicated.
+Here is the middle ground that is essential to know before playing with RxJava.
+
 *September 19, 2015*
 
 ### [How to have a 100% code coverage with tests and be sane](https://github.com/konmik/konmik.github.io/wiki/How-to-have-a-100%25-code-coverage-with-tests-and-be-sane)
