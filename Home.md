@@ -4,7 +4,7 @@ The blog is about most advanced technologies we have that can be used to make ou
 
 *December 08, 2015*
 
-### [RxJava magic (finally) goes away](https://github.com/konmik/konmik.github.io/wiki/RxJava-magic-goes-away)
+### [RxJava magic (finally) goes away](https://github.com/konmik/konmik.github.io/wiki/RxJava-magic-(finally)-goes-away)
 
 There is a too big amount of magic inside of RxJava.
 Docs and tutorials are either too shallow or too complicated.
