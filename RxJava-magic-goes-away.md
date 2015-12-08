@@ -51,9 +51,10 @@ assertFalse(emitted.get());
 
 AtomicInteger received = new AtomicInteger();
 
-// First, Observable.unsafeSubscribe is a simplified version of Observable.subscribe, so we will use it instead.
+// First, Observable.unsafeSubscribe is a simplified version of Observable.subscribe,
+// so we will use it instead.
 // Second, Observable.subscribe(Action1) is just a shortcut for Observable.subscribe(Subscriber),
-// so we will use Subscriber directly.
+// here we will use Subscriber directly.
 
 observable
     .unsafeSubscribe(new Subscriber<Integer>() {
@@ -123,7 +124,8 @@ catch (Throwable e) {
 // onNext still works!
 assertEquals(1, received.get());
 
-// A little resume: OnSubscribe function sends data directly to a given Subscriber by calling it's methods.
+// A little resume: OnSubscribe function sends data directly to a given Subscriber by
+// calling it's methods.
 // Note: Observable was not used in this test at all.
 ```
 
