@@ -336,7 +336,7 @@ new Observable<Integer>(new Observable.OnSubscribe<Integer>() {
             childSubscriber.onError(e);
         }
     }
-}) {}
+}) {} // Observable`s constructor is protected, so we call it by creating an anonymous class
     .subscribe(new Action1<Integer>() {
         @Override
         public void call(Integer integer) {
