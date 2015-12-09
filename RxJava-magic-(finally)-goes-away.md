@@ -291,6 +291,8 @@ assertArrayEquals(new Integer[]{2, 3, 4}, received.toArray());
 
 ### But... *how* does operator chaining work?
 
+We will now look inside `take()` function and see how one observable gets transformed into another after applying the operator.
+
 ``` java
 Observable<Integer> observable = Observable.just(1, 2, 3);
 OperatorTake<Integer> operatorTake = new OperatorTake<>(2);
