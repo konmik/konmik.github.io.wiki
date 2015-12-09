@@ -289,6 +289,65 @@ assertArrayEquals(new Integer[]{2, 3, 4}, received.toArray());
 // It works, surprisingly!
 ```
 
+### But... *how* does operator chaining work?
+
+``` java
+Observable<Integer> observable = Observable.just(1, 2, 3);
+OperatorTake<Integer> operatorTake = new OperatorTake<>(2);
+
+List<Integer> received1 = Collections.synchronizedList(new ArrayList<>());
+
+// Operator is a function that takes one subscriber and returns another:
+// public interface Operator<R, T> extends Func1<Subscriber<R>, Subscriber<T>> {
+observable
+    .lift(operatorTake) // this is what happens inside of .take(2)
+    .subscribe(new Action1<Integer>() {
+        @Override
+        public void call(Integer integer) {
+            received1.add(integer);
+        }
+    });
+
+assertArrayEquals(new Integer[]{1, 2}, received1.toArray());
+// Works as expected.
+
+List<Integer> received2 = Collections.synchronizedList(new ArrayList<>());
+
+// We will now decompose the lift(Operator) function.
+// It just returns a new Observable like this:
+new Observable<Integer>(new Observable.OnSubscribe<Integer>() {
+    @Override
+    public void call(Subscriber<? super Integer> childSubscriber) {
+        try {
+            // This is where operator is called to create a new subscriber.
+            Subscriber<? super Integer> operatorSubscriber =
+                operatorTake.call(childSubscriber);
+            try {
+                operatorSubscriber.onStart();
+                observable.subscribe(operatorSubscriber);
+            }
+            catch (Throwable e) {
+                operatorSubscriber.onError(e);
+            }
+        }
+        catch (Throwable e) {
+            childSubscriber.onError(e);
+        }
+    }
+}) {}
+    .subscribe(new Action1<Integer>() {
+        @Override
+        public void call(Integer integer) {
+            received2.add(integer);
+        }
+    });
+// The chain of observables is constructed first.
+// When subscribe() is called, a chain of subscribers gets created from operators.
+
+assertArrayEquals(new Integer[]{1, 2}, received2.toArray());
+// Works!
+```
+
 ### Asynchronous subscription
 
 Here we will see how `Observable.subscribeOn` works.
