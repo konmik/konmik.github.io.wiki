@@ -46,9 +46,9 @@ Observable<Integer> observable = Observable.create(new Observable.OnSubscribe<In
     }
 });
 
+assertFalse(emitted.get());
 // Nothing happens at this point! Observable does not emit values by itself,
 // we need to subscribe first.
-assertFalse(emitted.get());
 
 AtomicInteger received = new AtomicInteger();
 
@@ -74,9 +74,9 @@ observable
         }
     });
 
-// The value has been emitted and received after the subscription.
 assertTrue(emitted.get());
 assertEquals(1, received.get());
+// The value has been emitted and received after the subscription.
 ```
 
 ### `Observable.create` and `Observable.unsafeSubscribe`
@@ -123,9 +123,10 @@ catch (Throwable e) {
     subscriber.onError(e);
 }
 
-// onNext still works!
 assertEquals(1, received.get());
+// onNext still works!
 ```
+
 A little resume: `OnSubscribe` function sends data directly to a given `Subscriber` by
 calling it's methods.
 
@@ -162,12 +163,12 @@ Observable<Integer> observable = Observable.create(new Observable.OnSubscribe<In
     @Override
     public void call(Subscriber<? super Integer> targetSubscriber) {
 
-        // subscriber and targetSubscriber are the same object.
         assertEquals(subscriber, targetSubscriber); 
+        // subscriber and targetSubscriber are the same object.
 
+        assertFalse(subscriber.isUnsubscribed());
         // subscriber is subscribed, this is OK.
         // All subscriptions are created in the subscribed state.
-        assertFalse(subscriber.isUnsubscribed());
 
         targetSubscriber.onNext(1);
         targetSubscriber.onCompleted();
@@ -176,15 +177,15 @@ Observable<Integer> observable = Observable.create(new Observable.OnSubscribe<In
 
 Subscription subscription = observable.unsafeSubscribe(subscriber);
 
+assertEquals(subscription, subscriber);
 // Surprise! Subscription and Subscriber are the same object.
 // Subscriber implements Subscription interface.
-assertEquals(subscription, subscriber);
 
-// ...and it is still subscribed even after the onCompleted() call... wait, WHY???
 assertFalse(subscriber.isUnsubscribed());
+// ...and it is still subscribed even after the onCompleted() call... wait, WHY???
 
-// onNext still works!
 assertEquals(1, received.get());
+// onNext still works!
 ```
 
 ### Regular `Observable.subscribe` and `SafeSubscriber`
@@ -216,8 +217,8 @@ Observable<Integer> observable = Observable.create(new Observable.OnSubscribe<In
     @Override
     public void call(Subscriber<? super Integer> targetSubscriber) {
 
-        // The regular subscribe() gave us a SafeSubscriber instance.
         assertTrue(targetSubscriber instanceof SafeSubscriber);
+        // The regular subscribe() gave us a SafeSubscriber instance.
 
         targetSubscriber.onNext(1);
         targetSubscriber.onCompleted();
@@ -227,14 +228,14 @@ Observable<Integer> observable = Observable.create(new Observable.OnSubscribe<In
 // This time we will use the regular subscribe():
 Subscription subscription = observable.subscribe(subscriber);
 
-// Subscription and Subscriber are NOT the same object now.
 assertNotEquals(subscription, subscriber);
+// Subscription and Subscriber are NOT the same object now.
 
-// ...SafeSubscriber in action.
 assertTrue(subscriber.isUnsubscribed());
+// ...SafeSubscriber in action.
 
-// onNext still works! :)
 assertEquals(1, received.get());
+// onNext still works! :)
 ```
 
 ### Chaining operators
@@ -246,8 +247,8 @@ Observable<Integer> observable = Observable.create(new Observable.OnSubscribe<In
     @Override
     public void call(Subscriber<? super Integer> subscriber) {
 
-        // the received subscriber is some internal class inside of OperatorTake.
         assertTrue(subscriber.getClass().getName().contains("OperatorTake"));
+        // the received subscriber is some internal class inside of OperatorTake.
 
         subscriber.onNext(1);
         subscriber.onNext(2);
@@ -267,8 +268,8 @@ observable
         }
     });
 
-// It works, surprisingly!
 assertArrayEquals(new Integer[]{1, 2}, received.toArray());
+// It works, surprisingly!
 ```
 
 ### Asynchronous subscription
@@ -304,16 +305,16 @@ while (!subscription.isUnsubscribed()) {
     Thread.sleep(1);
 }
 
-// OnSubscribe is called on some internal Rx thread, as expected.
 assertTrue(onSubscribeThreadName.get().contains("RxCachedThreadScheduler"));
+// OnSubscribe is called on some internal Rx thread, as expected.
 
 assertEquals(onSubscribeThreadName.get(), subscriberThreadName.get());
 // But values has been received on the same thread where subscription happened!
 // This is because we control only subscription with subscribeOn.
 // If we want to receive values on a specific thread we need to use observeOn.
 
-// We're still safe here.
 assertEquals("main", Thread.currentThread().getName());
+// We're still safe here.
 ```
 
 ### Observing values on a custom thread
@@ -327,6 +328,8 @@ AtomicReference<String> onSubscribeThreadName = new AtomicReference<>();
 AtomicInteger received = new AtomicInteger();
 AtomicReference<String> subscriberThreadName = new AtomicReference<>();
 
+// We will add scheduled actions from the background thread here
+// and run them on the current thread.
 CopyOnWriteArrayList<Runnable> commandQueue = new CopyOnWriteArrayList<>();
 
 Subscription subscription = Observable
@@ -347,18 +350,18 @@ Subscription subscription = Observable
         }
     });
 
-while (!subscription.isUnsubscribed()) {
-    if (commandQueue.size() > 0) {
+while (!subscription.isUnsubscribed() || commandQueue.size() > 0) {
+    while (commandQueue.size() > 0) {
         commandQueue.remove(0).run();
     }
     Thread.sleep(1);
 }
 
-// OnSubscribe is still called on the given io() thread.
 assertTrue(onSubscribeThreadName.get().contains("RxCachedThreadScheduler"));
+// OnSubscribe is still called on the given io() thread.
 
-// But we observe values on the given observeOn thread (which is "main").
 assertEquals("main", subscriberThreadName.get());
+// But we observe values on the given observeOn thread (which is "main").
 ```
 
 ### Backpressure
@@ -492,4 +495,5 @@ while (!subscription.isUnsubscribed()) {
 }
 
 assertEquals(5000, received.size());
+// We can now receive any amount of requested items.
 ```
