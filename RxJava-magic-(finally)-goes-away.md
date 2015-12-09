@@ -247,8 +247,8 @@ Observable<Integer> observable = Observable.create(new Observable.OnSubscribe<In
     @Override
     public void call(Subscriber<? super Integer> subscriber) {
 
-        assertTrue(subscriber.getClass().getName().contains("OperatorTake"));
         // the received subscriber is some internal class inside of OperatorTake.
+        assertTrue(subscriber.getClass().getName().contains("OperatorTake"));
 
         subscriber.onNext(1);
         subscriber.onNext(2);
@@ -259,16 +259,33 @@ Observable<Integer> observable = Observable.create(new Observable.OnSubscribe<In
 
 List<Integer> received = Collections.synchronizedList(new ArrayList<>());
 
-observable
-    .take(2)
-    .subscribe(new Action1<Integer>() {
-        @Override
-        public void call(Integer it) {
-            received.add(it);
-        }
-    });
+Subscriber<Integer> subscriber = new Subscriber<Integer>() {
+    @Override
+    public void onCompleted() {
 
-assertArrayEquals(new Integer[]{1, 2}, received.toArray());
+    }
+
+    @Override
+    public void onError(Throwable e) {
+
+    }
+
+    @Override
+    public void onNext(Integer it) {
+        received.add(it);
+    }
+};
+
+Subscription subscription = observable
+    .take(2)
+    .skip(1)
+    .mergeWith(Observable.just(3, 4))
+    .unsafeSubscribe(subscriber);
+
+assertEquals(subscription, subscriber);
+// subscription is still subscriber - it is just returned by unsafeSubscriber as-is!
+
+assertArrayEquals(new Integer[]{2, 3, 4}, received.toArray());
 // It works, surprisingly!
 ```
 
