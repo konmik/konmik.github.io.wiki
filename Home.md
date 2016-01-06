@@ -2,6 +2,14 @@ The blog is about most advanced technologies we have that can be used to make ou
 
 # Articles
 
+*January 06, 2016*
+
+### [Why lambdas matter (even on Android)](https://github.com/konmik/konmik.github.io/wiki/Why-lambdas-matter-(even-on-Android))
+
+A little knowledge exchange from an active lambdas user.
+
+-------
+
 *December 08, 2015*
 
 ### [RxJava magic (finally) goes away](https://github.com/konmik/konmik.github.io/wiki/RxJava-magic-(finally)-goes-away)
