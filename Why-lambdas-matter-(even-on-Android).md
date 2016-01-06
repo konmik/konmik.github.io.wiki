@@ -338,7 +338,7 @@ Some of us have huge ego and short memory, so there are probably some people who
 will still say that it was easy and try to play wunderkinds around this.
 Just don't buy it.)
 
-**Lambdas allow an easy, safe code modifications without the need in OOP.
+**Lambdas allow easy, safe code modifications without the need in OOP.
 We don't need to imagine that data have behavior for the sake of code modification anymore!**
 
 ### Streams
