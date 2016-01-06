@@ -1,4 +1,4 @@
-A little knowledge exchange from an active lambda user.
+A little knowledge exchange from an active lambdas user.
 
 _Term: **Lambda** is an anonymous function._
 
