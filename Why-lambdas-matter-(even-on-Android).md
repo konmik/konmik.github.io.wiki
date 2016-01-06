@@ -43,8 +43,8 @@ efficient it is. Having a function that can be applied in 100 cases
 is more efficient (more powerful) than having 10 functions that
 should be applied in those 100 cases instead.
 
-*Having to write 10 lines of code instead of 100 lines **is** power of
-a programming language.*
+_Having to write 10 lines of code instead of 100 lines **is** power of
+a programming language._
 
 Yes, it is true that we *can* do everything without lambdas.
 It is also true that we can do everything without Java, using C++ or even pure Assembler.
