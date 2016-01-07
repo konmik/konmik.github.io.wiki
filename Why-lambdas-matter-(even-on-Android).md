@@ -480,17 +480,17 @@ I hope that we will get Clojure sooner or later.
 
 ### References
 
-[How Scala killed the Strategy Pattern](http://alvinalexander.com/scala/how-scala-killed-oop-strategy-design-pattern)
+[How Scala killed the Strategy Pattern - Alvin Alexander](http://alvinalexander.com/scala/how-scala-killed-oop-strategy-design-pattern)
 
-[Beating the Averages](http://www.paulgraham.com/avg.html)
+[Beating the Averages - Paul Graham](http://www.paulgraham.com/avg.html)
 
-[Succinctness is Power](http://www.paulgraham.com/power.html)
+[Succinctness is Power- Paul Graham](http://www.paulgraham.com/power.html)
 
-[Bob Martin SOLID Principles of Object Oriented and Agile Design](https://www.youtube.com/watch?v=TMuno5RZNeE)
+[SOLID Principles of Object Oriented and Agile Design - Robert C. Martin](https://www.youtube.com/watch?v=TMuno5RZNeE)
 
-[The repeated deaths of OOP](http://loup-vaillant.fr/articles/deaths-of-oop)
+[The repeated deaths of OOP - Loup Vaillant](http://loup-vaillant.fr/articles/deaths-of-oop)
 
-[Simple Made Easy](http://www.infoq.com/presentations/Simple-Made-Easy)
+[Simple Made Easy - Rich Hickey](http://www.infoq.com/presentations/Simple-Made-Easy)
 
 [gradle-retrolambda](https://github.com/evant/gradle-retrolambda)
 
