@@ -484,7 +484,7 @@ I hope that we will get Clojure sooner or later.
 
 [Beating the Averages - Paul Graham](http://www.paulgraham.com/avg.html)
 
-[Succinctness is Power- Paul Graham](http://www.paulgraham.com/power.html)
+[Succinctness is Power - Paul Graham](http://www.paulgraham.com/power.html)
 
 [SOLID Principles of Object Oriented and Agile Design - Robert C. Martin](https://www.youtube.com/watch?v=TMuno5RZNeE)
 
