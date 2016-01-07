@@ -315,7 +315,7 @@ The OOP version of Algorithm pattern was very poor. Now we can *really* reuse ou
 Consequences of this pattern replacement are fundamental.
 In computer science we have two basic things - code and data.
 We can modify data in many ways but our code is not so easily modifiable (at least in Java).
-This is weird because the latest "best practices" say that we must rely on
+This is weird because latest "best practices" say that we must rely on
 *immutable* data and the problem we're facing every day is that
 our code always need better flexibility!
 
