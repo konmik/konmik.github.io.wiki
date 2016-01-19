@@ -465,10 +465,10 @@ Guys, you will hate me - nothing changed. The most powerful language these days 
 
 What does it have Java-based languages don't?
 
-* An easy compile-time code generation (unbelievable flexibility of algorithms);
+* An easy compile-time code generation and extensible syntax (unbelievable flexibility of algorithms);
 * Enforced immutability of data (awesome for architecting and multithreading);
 * A very efficient type system;
-* A scientifically justified syntax which has composition as its primary intention.
+* A uniform scientifically justified syntax which has composition as its primary intention.
 
 No, this is not possible to accomplish in Java-based languages
 under any circumstances not in the near feature, not 100 years later, so LISP will always be the
