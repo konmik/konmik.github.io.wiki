@@ -24,7 +24,8 @@ and developer's life becomes happier.
 
 ### Reason 1: Keep It Stupid Simple
 
-If you haven't read this article yet, do it: [The Kiss Principle](https://people.apache.org/~fhanik/kiss.html)
+If you haven't read this article yet, do it: [The Kiss Principle](
+http://web.archive.org/web/20160206225831/https://people.apache.org/~fhanik/kiss.html)
 
 * Most of the modern Android applications just use View-Model architecture.
 * Programmers are involved into fight with View complexities instead of solving business tasks.
