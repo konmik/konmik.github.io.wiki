@@ -339,6 +339,8 @@ Here is a list of features:
 
 ## Example with [Nucleus](https://github.com/konmik/nucleus) [example 02](https://github.com/konmik/MVPExamples/tree/master/example02)
 
+Note: since the moment of writing this article, a new version of Nucleus was released. You can find updated examples in the [Nucleus project repository](https://github.com/konmik/nucleus).
+
 ``` java
 public class MainPresenter extends RxPresenter<MainActivity> {
 
@@ -583,4 +585,3 @@ I personally do not see any benefits in such application structure.
 # Conclusion
 
 Give MVP a try, tell a friend. :)
-
