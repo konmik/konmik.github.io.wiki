@@ -419,34 +419,29 @@ An example with unit tests: [Nucleus Example With Tests](https://github.com/konm
 This RxPresenter helping method has three variants:
 
 * `deliver()` will just delay all onNext, onError and onComplete emissions until a View becomes available.
- Use it for cases when you're doing a one-time request, like logging in to a web service. [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/RxPresenter.html#deliver())
+ Use it for cases when you're doing a one-time request, like logging in to a web service.
 
 * `deliverLatest()` will drop the older onNext value if a new onNext value is available. If you have an updatable source
- of data this will allow you to not accumulate data that is not necessary. [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/RxPresenter.html#deliverLatest())
+ of data this will allow you to not accumulate data that is not necessary.
 
 * `deliverLatestCache()` is the same as `deliverLatest()` but in addition it will keep the latest result in memory
  and will re-deliver it when another instance of a view becomes available (i.e. on configuration change). If you don't want to
  organize save/restore of a request result in your view (in case if a result is big or it can not be easily saved into Bundle) this
- method will allow you to make user experience better. [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/RxPresenter.html#deliverLatestCache())
+ method will allow you to make user experience better.
 
 ## Presenter's lifecycle
 
 Presenter's lifecycle is significantly shorter that a lifecycle of other Android components.
 
 * `void onCreate(Bundle savedState)` - is called on every presenter's creation.
- [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/Presenter.html#onCreate(android.os.Bundle))
 
 * `void onDestroy()` - is called when user a View becomes destroyed not because of configuration change.
- [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/Presenter.html#onDestroy())
 
 * `void onSave(Bundle state)` - is called during View's `onSaveInstanceState` to persist Presenter's state as well.
- [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/Presenter.html#onSave(android.os.Bundle))
 
 * `void onTakeView(ViewType view)` - is called during Activity's or Fragment's `onResume()`, or during `android.view.View#onAttachedToWindow()`.
- [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/Presenter.html#onTakeView(ViewType))
 
 * `void onDropView()` - is called during Activity's `onDestroy()` or Fragment's `onDestroyView()`, or during `android.view.View#onDetachedFromWindow()`.
- [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/Presenter.html#onDropView())
 
 ## View recycling and view stack
 
@@ -507,7 +502,7 @@ If you have more than a couple of request arguments this library naturally saves
 into that class once and all subclasses will automatically get the ability to save their fields that are annotated
 with `@State` and you will never need to implement `onSave` again. This also works for saving Activity's, Fragment's or View's state.
 
-## Execute instant queries on the main thread in `onTakeView` [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/Presenter.html#onTakeView(ViewType))
+## Execute instant queries on the main thread in `onTakeView`
 
 Sometimes you have a short data query, such as reading a small amount of data from a database. While you can easily
 create a restartable request with Nucleus, you don't have to use this powerful tool everywhere. If you're
