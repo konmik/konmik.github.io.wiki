@@ -63,8 +63,8 @@ background tasks to a different external or static class. This way your backgrou
 connected with an Activity, will not leak memory and will not depend on Activity's
 recreation. We call such object "Presenter".
 
-There are few different approaches to handle background
-tasks but non of them are as reliable as MVP is.
+There are few different approaches to handle background tasks,
+a properly implemented MVP library is one of the most reliable.
 
 #### **Why this works**
 
@@ -96,7 +96,7 @@ and another activity becomes topmost.
 
 Now you can see, a Fragment with setRetainInstance(true) does not help here - we need
 to save/restore such fragment's state anyway. So we can simply throw away retained fragments
-to limit the number of problems. [Occam's razor](http://en.wikipedia.org/wiki/Occam's_razor).
+to limit the number of problems. 
 
 ```
                                           |A configuration|
@@ -280,7 +280,7 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         super.onDestroy();
         presenter.onTakeView(null);
-        if (isFinishing())
+        if (!isChangingConfigurations())
             presenter = null;
     }
 
@@ -334,7 +334,7 @@ Here is a list of features:
 
 * It can automatically restart requests after a process restart and automatically unsubscribe RxJava subscriptions during `onDestroy`.
 
-* And finally, it is plain simple, so any developer can understand it.
+* And finally, it is plain simple, so any developer can understand it. (I recommend to spend some time diving into RxJava though.)
   There are just about 180 lines of code to drive Presenter and 230 lines of code for RxJava support.
 
 ## Example with [Nucleus](https://github.com/konmik/nucleus) [example 02](https://github.com/konmik/MVPExamples/tree/master/example02)
@@ -436,7 +436,7 @@ Presenter's lifecycle is significantly shorter that a lifecycle of other Android
 * `void onCreate(Bundle savedState)` - is called on every presenter's creation.
  [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/Presenter.html#onCreate(android.os.Bundle))
 
-* `void onDestroy()` - is called when user leaves a View.
+* `void onDestroy()` - is called when user a View becomes destroyed not because of configuration change.
  [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/Presenter.html#onDestroy())
 
 * `void onSave(Bundle state)` - is called during View's `onSaveInstanceState` to persist Presenter's state as well.
@@ -445,7 +445,7 @@ Presenter's lifecycle is significantly shorter that a lifecycle of other Android
 * `void onTakeView(ViewType view)` - is called during Activity's or Fragment's `onResume()`, or during `android.view.View#onAttachedToWindow()`.
  [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/Presenter.html#onTakeView(ViewType))
 
-* `void onDropView()` - is called during Activity's or Fragment's `onPause()`, or during `android.view.View#onDetachedFromWindow()`.
+* `void onDropView()` - is called during Activity's `onDestroy()` or Fragment's `onDestroyView()`, or during `android.view.View#onDetachedFromWindow()`.
  [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/Presenter.html#onDropView())
 
 ## View recycling and view stack
@@ -453,35 +453,6 @@ Presenter's lifecycle is significantly shorter that a lifecycle of other Android
 Normally your views (i.e. fragments and custom views) are attached and detached randomly during user interactions.
 This could be a good idea to not destroy a presenter every time a view is detached. You can detach and attach
 views any time and presenters will outlive all this actions, continuing background work.
-
-There is a problem that is connected to view recycling: a fragment can not know if it is detached because of configuration change or
-because it is being popped off the stack.
-
-The default behavior of Nucleus views is: destroy a presenter during view's `onDetachedFromWindow()`/`onDestroy()` only
-if the activity is finishing.
-
-So, if you're destroying a view during normal Activity life, you need to signal to that view
-that it's presenter should also be destroyed. There are public `NucleusLayout.destroyPresenter()` and
-`NucleusFragment.destroyPresenter()` methods that can be used here.
-
-For example, here is how fragment manager's `pop()` operation works in one of my projects:
-
-``` java
-    fragment = fragmentManager.findFragmentById(R.id.fragmentStackContainer);
-    fragmentManager.popBackStackImmediate();
-    if (fragment instanceof NucleusFragment)
-        ((NucleusFragment)fragment).destroyPresenter();
-```
-
-You will need to do the same for *replace* fragment stack operation, and probably for
-*push* operation when your bottom fragment gets destroyed.
-
-You may decide to destroy presenters every time views get detached from their Activity and avoid such problems,
-but you will lose an ability to continue background tasks while views are detached.
-
-So, this  "view recycling" section is left entirely up to you.
-Probably, I will find an elegant solution for this problem,
-but if you know one, please let me know.
 
 # Best practices
 
@@ -517,7 +488,7 @@ a good partner for [ButterKnife](http://jakewharton.github.io/butterknife).
 ``` java
 public class MainPresenter extends RxPresenter<MainActivity> {
 
-    @Icicle String name = DEFAULT_NAME;
+    @State String name = DEFAULT_NAME;
 
     @Override
     protected void onCreate(Bundle savedState) {
@@ -534,7 +505,7 @@ public class MainPresenter extends RxPresenter<MainActivity> {
 
 If you have more than a couple of request arguments this library naturally saves life. You can create `BasePresenter` and put *Icepick*
 into that class once and all subclasses will automatically get the ability to save their fields that are annotated
-with `@Icicle` and you will never need to implement `onSave` again. This also works for saving Activity's, Fragment's or View's state.
+with `@State` and you will never need to implement `onSave` again. This also works for saving Activity's, Fragment's or View's state.
 
 ## Execute instant queries on the main thread in `onTakeView` [Javadoc](http://konmik.github.io/nucleus/nucleus/presenter/Presenter.html#onTakeView(ViewType))
 
@@ -554,33 +525,7 @@ a some internal application structure.
 When control goes from View to Presenter and then from Presenter to Model it is just a direct flow, it is easy to write code
 like this. You get an easy **user -> view -> presenter -> model -> data** sequence.
 But when control goes like this: **user -> view -> presenter -> view -> presenter -> model -> data**, it is
-just violates KISS principle.
-
-Fragments? Yes, they are something that violates this natural flow of control. They are too complex.
-Here is a very good article considering fragments: [Advocating Against Android Fragments](http://corner.squareup.com/2014/10/advocating-against-android-fragments.html).
-But the alternative [Flow](https://github.com/square/flow) does not simplify things much.
-
-### MVC
-
-If you're familiar with MVC (Model-View-Controller) - don't do that. Model-View-Controller is absolutely different
-from MVP and does not solve any problems which interface developers are facing.
-
-What is MVC?
-
-* **Model** stands here for internal application state. It can or can not be connected with a storage.
-* **View** is the only thing that is partially common with MVP - it is a part of an application that renders
-  **Model** to the screen.
-* **Controller** represents an input device, such as keyboard, mouse or joystick.
-
-MVC comes from good (probably) and old days when you had a PC and a simple keyboard-driven application such as
-a game. No windows, no graphical user interface - the application was something that receives input (Controller),
-maintains some state (Model) and produces output (View).
-Both: data and control go like this: **controller -> model -> view**. This pattern is absolutely useless on Android.
-
-There is a lot of confusion with MVC. People believe that they use MVC, while in fact they use MVP (web developers).
-Many Android developers think that Controller is something that is controlling View, so they are trying to
-extract View logic out of View to create a thin View that is controlled by a dedicated Controller.
-I personally do not see any benefits in such application structure.
+just violates KISS principle. Don't play ping-pong between your view and presenter.
 
 # Conclusion
 
