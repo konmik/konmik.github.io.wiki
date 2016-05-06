@@ -252,7 +252,7 @@ public class MainPresenter {
 }
 ```
 
-Technically speaking, MainPresenter has three threads of events: *onNext*, *onError*, *onTakeView*.
+Technically speaking, MainPresenter has three "streams" of events: *onNext*, *onError*, *onTakeView*.
 They join in `publish()` method and *onNext* or *onError* values become published to a MainActivity instance
 that has been supplied with *onTakeView*.
 
