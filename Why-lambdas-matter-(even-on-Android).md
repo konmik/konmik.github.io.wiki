@@ -181,7 +181,7 @@ public static <T> T suppress(Callable<T> callable, Class<? extends Throwable>...
 }
 ```
 
-You can modify `suppress` to return boolean or to have any tricky behavior.
+You can modify `suppress` to return boolean, `Optional` or to have any other tricky behavior.
 
 ##### Delayed
 
@@ -317,7 +317,7 @@ In computer science we have two basic things - code and data.
 We can modify data in many ways but our code is not so easily modifiable (at least in Java).
 This is weird because latest "best practices" say that we must rely on
 *immutable* data and the problem we're facing every day is that
-our code always need better flexibility!
+our code always needs better flexibility!
 
 _Term: **Dependency** is an object that is referenced by another object._
 
