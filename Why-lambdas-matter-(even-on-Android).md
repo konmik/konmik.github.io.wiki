@@ -13,7 +13,7 @@ object - please, allocate and release it's memory manually.
 We had an entire class of languages without stack! And they were quite
 popular in the business area.
 
-OOP was for stranger guys. Believe me, if you would start
+OOP was for weird guys. Believe me, if you would start
 to study programming 20 years ago,
 the OOP architecture looked *very* alien.
 You knew that there are *no* objects inside computers!
